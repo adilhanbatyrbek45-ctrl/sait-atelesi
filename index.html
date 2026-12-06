@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFB547'/%3E%3Cpath d='M24 20 12 32l12 12M40 20l12 12-12 12' fill='none' stroke='%2317404E' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -80,7 +80,7 @@
   <div class="card lessonbar"><span class="tag violet">Сабақ</span><span class="timer" id="lsTimer">00:00</span><button class="btn sm" id="lsReveal">Келесі жауапты ашу</button><button class="btn sm" id="lsAll">Барлық жауап</button><button class="btn sm ghost" id="lsPrev">← Алдыңғы</button><button class="btn sm ghost" id="lsNext">Келесі →</button></div>
   <details class="card theory" id="plTheory"><summary><span class="tag violet">Теория</span> <span id="plThT"></span></summary><p id="plTh"></p><button class="lnk" id="plCx">Анықтамалықтан толығырақ →</button></details>
   <div class="card brief"><span class="who">К</span><div><b>Клиент тапсырысы</b><span id="plBrief"></span></div></div>
-  <div class="seg mtabs" id="plTabs"><button data-t="code" class="on">Код</button><button data-t="res">Нәтиже</button><button data-t="goal">Макет</button></div>
+  <div class="seg mtabs" id="plTabs"><button data-t="goal">Макет</button><button data-t="code" class="on">Код</button><button data-t="res">Нәтиже</button></div>
   <div class="work" id="plWork" data-tab="code">
     <div class="card pane codepane">
       <div class="pane-h">Код <small id="plHow"></small></div>
@@ -94,8 +94,8 @@
       <div class="msg" id="plMsg"></div>
     </div>
     <div class="card pane prev">
-      <div class="minebox"><div class="lab"><span>Менің нәтижем</span><span id="plPct"></span></div><iframe class="frame" id="plMine" sandbox="" title="Менің нәтижем"></iframe></div>
-      <div class="goalbox"><div class="lab"><span>Клиент макеті</span></div><iframe class="frame" id="plGoal" sandbox="" title="Клиент макеті"></iframe></div>
+      <div class="goalbox"><div class="lab"><span class="goal-l">★ Клиент макеті — осылай болуы керек</span></div><iframe class="frame goal" id="plGoal" sandbox="allow-same-origin" title="Клиент макеті"></iframe></div>
+      <div class="minebox"><div class="lab"><span>Менің нәтижем <small id="plMineHint" class="muted"></small></span><span id="plPct"></span></div><iframe class="frame" id="plMine" sandbox="allow-same-origin" title="Менің нәтижем"></iframe></div>
     </div>
   </div>
 </section>
@@ -118,7 +118,7 @@
     </div>
     <div class="card pane prev">
       <div class="lab"><span id="bpPH">Қазіргі нәтиже</span></div>
-      <iframe class="frame" id="bpFrame" sandbox="" title="Нәтиже"></iframe>
+      <iframe class="frame" id="bpFrame" sandbox="allow-same-origin" title="Нәтиже"></iframe>
     </div>
   </div>
 </section>
@@ -174,7 +174,7 @@
     </div>
     <div class="card pane prev">
       <div class="lab"><span>Нәтиже</span></div>
-      <iframe class="frame" id="sbFrame" sandbox="" title="Нәтиже" style="height:470px"></iframe>
+      <iframe class="frame" id="sbFrame" sandbox="allow-same-origin" title="Нәтиже" style="height:470px"></iframe>
     </div>
   </div>
 </section>
@@ -213,12 +213,12 @@
 <div class="toast" id="toast"></div>
 <iframe id="probe" sandbox="allow-same-origin" title="" aria-hidden="true" tabindex="-1" style="position:absolute;left:-9999px;top:0;width:620px;height:900px;border:0;visibility:hidden"></iframe>
 
-<script src="data/levels.js?v=2"></script>
-<script src="data/bugs.js?v=2"></script>
-<script src="data/questions.js?v=2"></script>
-<script src="data/codex.js?v=2"></script>
-<script src="assets/check.js?v=2"></script>
-<script src="assets/editor.js?v=2"></script>
-<script src="assets/game.js?v=2"></script>
+<script src="data/levels.js?v=3"></script>
+<script src="data/bugs.js?v=3"></script>
+<script src="data/questions.js?v=3"></script>
+<script src="data/codex.js?v=3"></script>
+<script src="assets/check.js?v=3"></script>
+<script src="assets/editor.js?v=3"></script>
+<script src="assets/game.js?v=3"></script>
 </body>
 </html>
