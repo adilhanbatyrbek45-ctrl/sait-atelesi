@@ -46,7 +46,13 @@ function modal(html,cb){
   const f=$('#mcard input')||$('#mcard .btn.primary');f&&setTimeout(()=>f.focus(),60);
 }
 function starsHTML(n){return '<span class="stars">'+[0,1,2].map(i=>i<n?'★':'<span class="off">★</span>').join('')+'</span>'}
-function setFrame(sel,code,raw){const f=typeof sel==='string'?$(sel):sel;if(f)f.srcdoc=ATC.doc(code,raw)}
+function setFrame(sel,code,raw,tries){
+  const f=typeof sel==='string'?$(sel):sel;if(!f)return;
+  const html=ATC.doc(code,raw),tok=(f._tok=(f._tok||0)+1);tries=tries||0;
+  f.onload=()=>{if(f._tok!==tok)return;let ok=false;try{const d=f.contentDocument;ok=!d||(d.documentElement&&d.URL!=='about:blank')}catch(e){ok=true}if(!ok&&tries<3)setTimeout(()=>setFrame(f,code,raw,tries+1),120)};
+  f.removeAttribute('srcdoc');f.srcdoc=html;
+  setTimeout(()=>{if(f._tok!==tok)return;let bad=false;try{const d=f.contentDocument;bad=!!d&&(d.URL==='about:blank'||!d.body)}catch(e){}if(bad&&tries<3)setFrame(f,code,raw,tries+1)},1500);
+}
 
 /* ================= XP, СТАТИСТИКА, ҚАТЕЛЕР ================= */
 function addXp(n){
@@ -188,7 +194,7 @@ function renderPlay(){
   if(m==='scratch'){
     sed=ED.makeEditor($('#plEdWrap'),{value:drafts[L.id]!=null?drafts[L.id]:(L.raw?'<!DOCTYPE html>\n<html>\n<head>\n  \n</head>\n<body>\n  \n</body>\n</html>':'<!-- Макетке қарап, бетті осында жаз -->\n'),
       onInput:v=>{drafts[L.id]=v;clearTimeout(renderPlay.t);renderPlay.t=setTimeout(()=>setFrame('#plMine',v,L.raw),250)},onSubmit:check});
-    setFrame('#plMine',sed.get(),L.raw);return;
+    setFrame('#plMine',sed.get(),L.raw);$('#plMineHint').textContent='· сен жазған код';return;
   }
   renderCode();
 }
@@ -207,6 +213,7 @@ function renderCode(){
     });
   }else $$('#plCode .slot').forEach(b=>b.onclick=ev=>{ev.stopPropagation();openPop(b)});
   setFrame('#plMine',fill(L,val),L.raw);
+  const n=keysOf(L).filter(k=>val[k]!=null&&val[k]!=='').length;$('#plMineHint').textContent=n?'· '+n+' / '+keysOf(L).length+' толтырылды':'· бос орындарды толтыр';
 }
 function openPop(btn){
   const k=btn.dataset.k,p=$('#pop'),sheet=innerWidth<=760;
@@ -489,7 +496,7 @@ function saveToPort(def,code,raw){
     if(v!=='ok')return;S.port.unshift({id:Date.now(),name:(name||def).trim()||def,code,raw:!!raw,d:today()});if(S.port.length>30)S.port.pop();save();toast('Портфолиоға сақталды');checkAch();header()});
 }
 function renderPort(){
-  $('#portGrid').innerHTML=S.port.length?S.port.map(p=>`<div class="card port"><div class="th"><iframe sandbox="" title="${esc(p.name)}" data-p="${p.id}"></iframe></div><div class="bd"><b>${esc(p.name)}</b><small>${p.d}</small><div class="acts" style="margin:0"><button class="btn sm" data-a="open" data-p="${p.id}">Шеберханада ашу</button><button class="btn sm" data-a="dl" data-p="${p.id}">Жүктеу</button><button class="btn sm ghost" data-a="del" data-p="${p.id}">Жою</button></div></div></div>`).join(''):'<div class="card pane"><p class="muted" style="margin:0">Әзірге бос. Шеберханада бет жасап, «Портфолиоға сақтау» батырмасын бас.</p></div>';
+  $('#portGrid').innerHTML=S.port.length?S.port.map(p=>`<div class="card port"><div class="th"><iframe sandbox="allow-same-origin" title="${esc(p.name)}" data-p="${p.id}"></iframe></div><div class="bd"><b>${esc(p.name)}</b><small>${p.d}</small><div class="acts" style="margin:0"><button class="btn sm" data-a="open" data-p="${p.id}">Шеберханада ашу</button><button class="btn sm" data-a="dl" data-p="${p.id}">Жүктеу</button><button class="btn sm ghost" data-a="del" data-p="${p.id}">Жою</button></div></div></div>`).join(''):'<div class="card pane"><p class="muted" style="margin:0">Әзірге бос. Шеберханада бет жасап, «Портфолиоға сақтау» батырмасын бас.</p></div>';
   $$('#portGrid iframe').forEach(f=>{const p=S.port.find(x=>x.id==f.dataset.p);setFrame(f,p.code,p.raw)});
   $$('#portGrid [data-a]').forEach(b=>b.onclick=()=>{const p=S.port.find(x=>x.id==b.dataset.p);if(!p)return;
     if(b.dataset.a==='dl')download((p.name.replace(/[^\wа-яәғқңөұүһі\- ]/gi,'').trim()||'index')+'.html',fullDoc(p.code,p.raw,p.name));
@@ -531,7 +538,7 @@ function renderCodex(focus){
   $$('#cxList [data-i]').forEach(b=>b.onclick=()=>{
     const d=b.parentNode.querySelector('.demo');
     if(d.firstChild){d.innerHTML='';b.textContent='Көрсету';return}
-    const f=document.createElement('iframe');f.className='frame';f.sandbox='';setFrame(f,CODEX[+b.dataset.i][3]);d.appendChild(f);b.textContent='Жасыру';
+    const f=document.createElement('iframe');f.className='frame';f.setAttribute('sandbox','allow-same-origin');setFrame(f,CODEX[+b.dataset.i][3]);d.appendChild(f);b.textContent='Жасыру';
   });
   if(focus){const el=$$('#cxList .cc').find(x=>x.dataset.name===focus);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');el.querySelector('[data-i]').click()}}
 }

@@ -2,7 +2,12 @@
 (function(){
 'use strict';
 const BASE='<!doctype html><meta charset="utf-8"><style>body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:12px;color:#222}</style>';
-function doc(code,raw){return raw?code:BASE+code}
+function baseTag(){return '<base href="'+location.href.replace(/[#?].*$/,'').replace(/[^\/]*$/,'')+'">'}
+function doc(code,raw){
+  if(!raw)return BASE+baseTag()+code;
+  if(/<head[^>]*>/i.test(code))return code.replace(/<head[^>]*>/i,m=>m+baseTag());
+  return baseTag()+code;
+}
 const PROPS=['color','backgroundColor','backgroundImage','backgroundRepeat','fontSize','fontWeight','fontStyle','fontFamily','textDecorationLine','textAlign','textTransform','display','position','float','clear','listStyleType','borderTopStyle','borderTopWidth','borderTopColor','borderTopLeftRadius','cursor','zIndex','justifyContent','alignItems','borderCollapse','lineHeight','verticalAlign','visibility','paddingTop','paddingLeft','marginTop','marginLeft'];
 const HUMAN={color:'мәтін түсі',backgroundColor:'фон түсі',backgroundImage:'фон суреті',backgroundRepeat:'фонның қайталануы',fontSize:'қаріп өлшемі',fontWeight:'қалыңдығы',fontStyle:'көлбеулігі',fontFamily:'қаріп түрі',textDecorationLine:'сызылуы',textAlign:'тураланымы',textTransform:'әріп регистрі',display:'display',position:'position',float:'float',clear:'clear',listStyleType:'маркер түрі',borderTopStyle:'жиек түрі',borderTopWidth:'жиек ені',borderTopColor:'жиек түсі',borderTopLeftRadius:'бұрыш радиусы',cursor:'меңзер',zIndex:'z-index',justifyContent:'justify-content',alignItems:'align-items',borderCollapse:'border-collapse',lineHeight:'жол аралығы',verticalAlign:'индекс (sub/sup)',visibility:'көрінуі',paddingTop:'ішкі бос орын',paddingLeft:'ішкі бос орын',marginTop:'сыртқы шегініс',marginLeft:'сыртқы шегініс',w:'ені',h:'биіктігі',x:'орны',y:'орны',text:'мәтіні',attr:'атрибуттары'};
 const r2=v=>Math.round(v/2)*2;
