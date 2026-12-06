@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сайт Ательесі — куратор беті</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tbl th{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mist);cursor:pointer;position:sticky;top:0;background:rgba(7,26,32,.95)}
+.tbl tr:hover td{background:rgba(95,227,191,.05)}
+.wrapt{overflow:auto;max-height:70vh}
+textarea.inp{width:100%;min-height:130px;font:12px var(--mono);resize:vertical}
+.err{color:var(--coral);font-size:13px}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="index.html"><span class="mk">&lt;/&gt;</span><span>Сайт Ательесі<small>куратор беті</small></span></a><span class="sp"></span><a class="btn sm" href="index.html">← Ойынға</a></header>
+<main>
+  <div class="bar"><h2>Сынып нәтижелері</h2></div>
+  <p class="sub">Оқушылар «Профиль» бетінен көшірген кодтарды (SA1. деп басталады) төменге қой — әр кодты жаңа жолдан. Деректер тек осы браузерде сақталады.</p>
+  <div class="card pane" style="margin-bottom:16px">
+    <textarea class="inp" id="codes" placeholder="SA1.eyJuIjoi..."></textarea>
+    <div class="acts"><button class="btn primary" id="add">Қосу</button><button class="btn" id="csv">CSV жүктеу</button><button class="btn ghost" id="clr">Тізімді тазалау</button></div>
+    <div class="err" id="err"></div>
+  </div>
+  <div class="kpis" id="kpi"></div>
+  <div class="cols2" style="margin-bottom:16px">
+    <div class="card pane"><h3>Сыныптың әлсіз тақырыптары</h3><div id="weak"></div></div>
+    <div class="card pane"><h3>Ең белсенді оқушылар</h3><div id="top"></div></div>
+  </div>
+  <div class="card pane wrapt"><table class="tbl" id="tbl"></table></div>
+</main>
+<script>
+(function(){
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='atelier-curator-v1';let R=[];try{R=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}};
+function parse(c){c=c.trim();if(!c.startsWith('SA1.'))throw 0;return JSON.parse(decodeURIComponent(escape(atob(c.slice(4)))))}
+const COLS=[['n','Аты'],['g','Топ'],['r','Дәреже'],['xp','XP'],['lv','Тапсырыс /36'],['l3','★★★'],['lt','Жазу'],['ls','Нөлден'],['bg','Баг /25'],['qz','Сынақ /15'],['ex','Емтихан /25'],['mis','Қате дәптері'],['mas','Меңгерді'],['stk','Серия'],['days','Күн'],['weak','Әлсіз тақырыптар'],['d','Күні']];
+let sortK='xp',sortD=-1;
+function draw(){
+  const rows=R.slice().sort((a,b)=>{const x=a[sortK],y=b[sortK];return (x>y?1:x<y?-1:0)*sortD});
+  $('#tbl').innerHTML='<tr>'+COLS.map(c=>`<th data-k="${c[0]}">${c[1]}${sortK===c[0]?(sortD<0?' ▾':' ▴'):''}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+COLS.map(c=>`<td>${esc(Array.isArray(r[c[0]])?r[c[0]].join(', '):r[c[0]])}</td>`).join('')+'</tr>').join('');
+  document.querySelectorAll('#tbl th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:-1;sortK=k;draw()});
+  const n=R.length,avg=k=>n?Math.round(R.reduce((a,r)=>a+(+r[k]||0),0)/n*10)/10:0;
+  $('#kpi').innerHTML=[[n,'оқушы'],[avg('lv'),'орташа тапсырыс'],[avg('qz'),'орташа сынақ /15'],[avg('ex'),'орташа емтихан /25'],[avg('bg'),'орташа баг']].map(([v,l])=>`<div class="card kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+  const agg={};R.forEach(r=>Object.entries(r.st||{}).forEach(([t,[o,c]])=>{const a=agg[t]||(agg[t]=[0,0]);a[0]+=o;a[1]+=c}));
+  const w=Object.entries(agg).filter(([t,[o,c]])=>c>=5).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]);
+  $('#weak').innerHTML=w.length?w.map(([t,[o,c]])=>{const p=Math.round(o/c*100),col=p<50?'var(--coral)':p<75?'var(--amber)':'var(--mint)';return `<div class="statrow"><span>${esc(t)}</span><span class="b"><i style="width:${p}%;background:${col}"></i></span><em style="color:${col}">${p}%</em></div>`}).join(''):'<p class="muted">Дерек жоқ.</p>';
+  $('#top').innerHTML=R.slice().sort((a,b)=>b.xp-a.xp).slice(0,5).map((r,i)=>`<div class="statrow" style="grid-template-columns:30px 1fr auto"><b>${i+1}</b><span>${esc(r.n)} <span class="muted">${esc(r.g)}</span></span><span class="chip amber"><b>${r.xp}</b> XP</span></div>`).join('')||'<p class="muted">Дерек жоқ.</p>';
+}
+$('#add').onclick=()=>{
+  const bad=[];$('#codes').value.split(/\s+/).filter(Boolean).forEach(c=>{try{const d=parse(c);const i=R.findIndex(r=>r.n===d.n&&r.g===d.g);if(i>=0)R[i]=d;else R.push(d)}catch(e){bad.push(c.slice(0,16)+'…')}});
+  $('#err').textContent=bad.length?'Оқылмаған кодтар: '+bad.join(', '):'';$('#codes').value='';save();draw();
+};
+$('#clr').onclick=()=>{if(confirm('Тізімді тазалау?')){R=[];save();draw()}};
+$('#csv').onclick=()=>{
+  const q=v=>'"'+String(Array.isArray(v)?v.join('; '):v==null?'':v).replace(/"/g,'""')+'"';
+  const csv='﻿'+COLS.map(c=>q(c[1])).join(',')+'\n'+R.map(r=>COLS.map(c=>q(r[c[0]])).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='sait-atelesi-synyp.csv';a.click();
+};
+draw();
+})();
+</script>
+</body>
+</html>

@@ -4,139 +4,221 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Сайт Ательесі — HTML және CSS верстка ойыны (ҰБТ)</title>
-<link rel="stylesheet" href="assets/style.css?v=1">
+<meta name="description" content="HTML және CSS бойынша ҰБТ-ға дайындық ойыны: тапсырыстар, баг аулау, сынақ, емтихан.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFB547'/%3E%3Cpath d='M24 20 12 32l12 12M40 20l12 12-12 12' fill='none' stroke='%2317404E' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css?v=2">
 </head>
 <body>
 <header class="top">
-  <button class="logo" data-go="home" aria-label="Басты бет"><span class="lg-a">&lt;</span>ательесі<span class="lg-a">/&gt;</span></button>
+  <button class="logo" data-go="home" aria-label="Басты бет"><span class="mk">&lt;/&gt;</span><span>Сайт Ательесі<small>HTML · CSS · ҰБТ</small></span></button>
+  <span class="sp"></span>
   <div class="stats">
-    <span class="chip" id="stRank">Шәкірт</span>
-    <span class="chip lime" id="stXp">0 XP</span>
-    <span class="chip" id="stStars">★ 0</span>
+    <span class="chip hm" id="stRank"></span>
+    <span class="chip amber" id="stXp"></span>
+    <span class="chip" id="stStars"></span>
+    <span class="chip hm" id="stStreak"></span>
   </div>
+  <button class="ibtn" id="sndBtn" aria-label="Дыбыс" title="Дыбыс">🔊</button>
+  <a class="ibtn" href="../oyindar/" title="Барлық ойындар" aria-label="Барлық ойындар">▦</a>
 </header>
 
 <main>
-<!-- БАСТЫ БЕТ -->
+<!-- ============ БАСТЫ БЕТ ============ -->
 <section id="home" class="screen on">
   <div class="hero">
-    <div class="hero-txt">
-      <p class="kicker">HTML · CSS · ҰБТ информатика</p>
+    <div>
+      <span class="eyebrow">HTML · CSS · ҰБТ информатика</span>
       <h1>Сайтты<br><em>өзің</em> тік.</h1>
-      <p class="lead">Клиенттер тапсырыс береді — сен кодтың бос орындарын толтырып, бетті қолмен тігесің. Нәтиже бірден көз алдыңда жанып шығады.</p>
+      <p class="lead">Клиенттер тапсырыс береді — сен кодты толтырып, бетті тігесің. Нәтиже бірден көз алдыңда шығады, ал клиенттің макеті қасыңда тұрады.</p>
+      <div class="card daily" id="daily"></div>
       <div class="menu">
-        <button class="mbtn coral" data-go="levels"><b>Тапсырыстар</b><i id="mLv">0 / 12</i></button>
-        <button class="mbtn" data-go="bugs"><b>Баг аулау</b><i id="mBug">0 / 10</i></button>
-        <button class="mbtn" data-go="quiz"><b>Сынақ</b><i id="mQz">15 сұрақ</i></button>
-        <button class="mbtn" data-go="codex"><b>Анықтамалық</b><i>32 жазба</i></button>
-        <button class="mbtn lime" data-go="sandbox"><b>Еркін шеберхана</b><i>өз кодың</i></button>
+        <button class="mi main" data-go="levels"><b>Тапсырыстар</b><i id="mLv"></i></button>
+        <button class="mi" data-go="bugs"><b>Баг аулау</b><i id="mBug"></i></button>
+        <button class="mi" data-go="quiz"><b>Сынақ</b><i id="mQz"></i></button>
+        <button class="mi" data-go="exam"><b>ҰБТ емтиханы</b><i id="mEx"></i></button>
+        <button class="mi" data-go="mistakes"><b>Қателер дәптері</b><i id="mMis"></i><span class="badge hidden" id="misBadge"></span></button>
+        <button class="mi" data-go="stats"><b>Статистика</b><i>тақырыптар</i></button>
+        <button class="mi" data-go="ach"><b>Жетістіктер</b><i id="mAch"></i></button>
+        <button class="mi" data-go="sandbox"><b>Шеберхана</b><i>өз кодың</i></button>
+        <button class="mi" data-go="portfolio"><b>Портфолио</b><i id="mPort"></i></button>
+        <button class="mi" data-go="codex"><b>Анықтамалық</b><i id="mCx"></i></button>
+        <button class="mi" id="lessonBtn"><b>Сабақ режимі</b><i>мұғалімге</i></button>
+        <button class="mi" data-go="profile"><b>Профиль</b><i>куратор коды</i></button>
+        <a class="mi" href="print.html"><b>Басып шығару</b><i>жұмыс парағы</i></a>
       </div>
     </div>
-    <div class="patch" aria-hidden="true">
-      <div class="p p1"><span>&lt;h1&gt;</span></div>
-      <div class="p p2"><span>{ }</span></div>
-      <div class="p p3"><span>&lt;div&gt;</span></div>
-      <div class="p p4"><span>.class</span></div>
-      <div class="p p5"><span>#id</span></div>
-      <div class="p p6"><span>&lt;/&gt;</span></div>
-      <div class="p p7"><span>px</span></div>
-      <div class="p p8"><span>&lt;a&gt;</span></div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="bw">
+        <div class="bw-win">
+          <div class="bw-bar"><i></i><i></i><i></i><span>sait-atelesi.kz/index.html</span></div>
+          <div class="bw-body">
+            <div class="bw-b full fill f1"></div>
+            <div class="bw-b fill f2"></div><div class="bw-b fill f3"></div>
+            <div class="bw-b full fill f4"></div>
+            <div class="bw-b"></div><div class="bw-b"></div>
+          </div>
+        </div>
+        <span class="fchip a">&lt;h1&gt;</span><span class="fchip b">display: flex;</span><span class="fchip c">.card { }</span><span class="fchip d">&lt;/table&gt;</span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ТАПСЫРЫСТАР ТІЗІМІ -->
+<!-- ============ ТАПСЫРЫСТАР ============ -->
 <section id="levels" class="screen">
-  <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2>Тапсырыстар</h2></div>
-  <div class="grid" id="lvGrid"></div>
+  <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2 id="lvH">Тапсырыстар</h2><div class="seg" id="lvMode"></div></div>
+  <p class="sub" id="lvSub">Үш деңгей: Жаңадан → Тігінші → Шебер. Режимдер: <b>Таңдау</b> — нұсқадан таңдайсың, <b>Жазу</b> — өзің тересің, <b>Нөлден</b> — тек макет бар, бетті өзің жазасың.</p>
+  <div id="lvList"></div>
 </section>
 
-<!-- ТАПСЫРЫС ОЙНАЛУЫ -->
+<!-- ============ ТАПСЫРЫС ============ -->
 <section id="play" class="screen">
-  <div class="bar"><button class="back" data-go="levels">← Тапсырыстар</button><h2 id="plTitle"></h2><span class="chip" id="plTag"></span></div>
-  <div class="brief" id="plBrief"></div>
-  <div class="work">
-    <div class="pane codepane">
-      <div class="pane-h">Код <small>— бос орынды бас</small></div>
+  <div class="bar"><button class="back" id="plBack">← Тапсырыстар</button><h2 id="plTitle"></h2><span class="tag amber" id="plTier"></span><span class="tag" id="plTag"></span><div class="seg" id="plMode"></div></div>
+  <div class="card lessonbar"><span class="tag violet">Сабақ</span><span class="timer" id="lsTimer">00:00</span><button class="btn sm" id="lsReveal">Келесі жауапты ашу</button><button class="btn sm" id="lsAll">Барлық жауап</button><button class="btn sm ghost" id="lsPrev">← Алдыңғы</button><button class="btn sm ghost" id="lsNext">Келесі →</button></div>
+  <details class="card theory" id="plTheory"><summary><span class="tag violet">Теория</span> <span id="plThT"></span></summary><p id="plTh"></p><button class="lnk" id="plCx">Анықтамалықтан толығырақ →</button></details>
+  <div class="card brief"><span class="who">К</span><div><b>Клиент тапсырысы</b><span id="plBrief"></span></div></div>
+  <div class="seg mtabs" id="plTabs"><button data-t="code" class="on">Код</button><button data-t="res">Нәтиже</button><button data-t="goal">Макет</button></div>
+  <div class="work" id="plWork" data-tab="code">
+    <div class="card pane codepane">
+      <div class="pane-h">Код <small id="plHow"></small></div>
       <pre class="code" id="plCode"></pre>
+      <div id="plEdWrap" class="hidden"></div>
       <div class="acts">
-        <button class="btn coral" id="plCheck">Тексеру</button>
+        <button class="btn primary" id="plCheck">Тексеру</button>
         <button class="btn" id="plHint">Кеңес (−★)</button>
         <button class="btn ghost" id="plReset">Тазалау</button>
       </div>
       <div class="msg" id="plMsg"></div>
     </div>
-    <div class="pane prev">
-      <div class="pane-h">Менің нәтижем</div>
-      <iframe id="plMine" sandbox="" title="Менің нәтижем"></iframe>
-      <div class="pane-h">Клиент макеті</div>
-      <iframe id="plGoal" sandbox="" title="Макет"></iframe>
+    <div class="card pane prev">
+      <div class="minebox"><div class="lab"><span>Менің нәтижем</span><span id="plPct"></span></div><iframe class="frame" id="plMine" sandbox="" title="Менің нәтижем"></iframe></div>
+      <div class="goalbox"><div class="lab"><span>Клиент макеті</span></div><iframe class="frame" id="plGoal" sandbox="" title="Клиент макеті"></iframe></div>
     </div>
   </div>
 </section>
 
-<!-- БАГ ТІЗІМІ -->
+<!-- ============ БАГТАР ============ -->
 <section id="bugs" class="screen">
   <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2>Баг аулау</h2></div>
-  <p class="sub">Кодта бір қате бар. Алдымен қате жолды тап, сосын дұрыс нұсқасын таңда.</p>
+  <p class="sub">Кодта бір немесе бірнеше қате бар. Алдымен қате жолды тап, сосын дұрыс нұсқасын таңда. «Тыныш» багтарда бет сынбайды — қатені кодтан ғана табасың.</p>
   <div class="grid" id="bgGrid"></div>
 </section>
-
-<!-- БАГ ОЙНАЛУЫ -->
 <section id="bugplay" class="screen">
-  <div class="bar"><button class="back" data-go="bugs">← Баг тізімі</button><h2 id="bpTitle"></h2></div>
-  <div class="brief" id="bpSym"></div>
+  <div class="bar"><button class="back" data-go="bugs">← Баг тізімі</button><h2 id="bpTitle"></h2><span class="tag" id="bpTag"></span><span class="bugcount" id="bpCount"></span></div>
+  <div class="card brief"><span class="who">!</span><div><b>Шағым</b><span id="bpSym"></span></div></div>
   <div class="work">
-    <div class="pane codepane">
-      <div class="pane-h" id="bpStep">1-қадам: қате жолды тап</div>
+    <div class="card pane">
+      <div class="pane-h" id="bpStep"></div>
       <div class="lines" id="bpLines"></div>
       <div class="opts" id="bpOpts"></div>
       <div class="msg" id="bpMsg"></div>
     </div>
-    <div class="pane prev">
-      <div class="pane-h" id="bpPH">Қазіргі нәтиже</div>
-      <iframe id="bpFrame" sandbox="" title="Нәтиже"></iframe>
+    <div class="card pane prev">
+      <div class="lab"><span id="bpPH">Қазіргі нәтиже</span></div>
+      <iframe class="frame" id="bpFrame" sandbox="" title="Нәтиже"></iframe>
     </div>
   </div>
 </section>
 
-<!-- СЫНАҚ -->
+<!-- ============ СЫНАҚ ============ -->
 <section id="quiz" class="screen">
-  <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2>Сынақ</h2><span class="chip" id="qzProg"></span></div>
+  <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2 id="qzH">Сынақ</h2><span class="chip" id="qzProg"></span></div>
   <div class="qbox" id="qzBox"></div>
 </section>
 
-<!-- АНЫҚТАМАЛЫҚ -->
+<!-- ============ ЕМТИХАН ============ -->
+<section id="exam" class="screen">
+  <div class="bar"><button class="back" id="exBack">← Басты бет</button><h2>ҰБТ емтиханы</h2><span class="timer" id="exTimer"></span></div>
+  <div class="qbox" id="exBox"></div>
+</section>
+
+<!-- ============ ҚАТЕЛЕР ============ -->
+<section id="mistakes" class="screen">
+  <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2>Қателер дәптері</h2></div>
+  <p class="sub">Қате жіберген сұрақ пен тапсырма осында түседі және 1, 3, 7 күннен кейін қайта шығады. Үш рет қатарынан дұрыс шешсең — меңгерілді.</p>
+  <div id="misBox"></div>
+</section>
+
+<!-- ============ СТАТИСТИКА ============ -->
+<section id="stats" class="screen">
+  <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2>Статистика</h2></div>
+  <div id="stBox"></div>
+</section>
+
+<!-- ============ ЖЕТІСТІКТЕР ============ -->
+<section id="ach" class="screen">
+  <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2>Жетістіктер</h2><span class="chip" id="achCnt"></span></div>
+  <div class="grid" id="achGrid"></div>
+</section>
+
+<!-- ============ ПОРТФОЛИО ============ -->
+<section id="portfolio" class="screen">
+  <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2>Портфолио</h2><button class="btn sm" data-go="sandbox">+ Жаңа жұмыс</button></div>
+  <p class="sub">Шеберханадағы және «Нөлден» режиміндегі жұмыстарың. Әрқайсысын index.html файлы ретінде жүктеп алып, компьютерде ашуға болады.</p>
+  <div class="grid" id="portGrid"></div>
+</section>
+
+<!-- ============ ШЕБЕРХАНА ============ -->
+<section id="sandbox" class="screen">
+  <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2>Шеберхана</h2>
+    <button class="btn sm" id="sbSave">Портфолиоға сақтау</button><button class="btn sm" id="sbDl">index.html жүктеу</button></div>
+  <div class="work">
+    <div class="card pane">
+      <div class="pane-h">Код <span class="r themes" id="sbPre"></span></div>
+      <div id="sbEd"></div>
+      <div class="pane-h" style="margin-top:12px">Редактор тақырыбы <span class="r themes" id="sbThemes"></span></div>
+      <small class="muted">Код өзі сақталады. «&gt;» басқанда жабылатын тег өзі қосылады, Tab — шегініс.</small>
+    </div>
+    <div class="card pane prev">
+      <div class="lab"><span>Нәтиже</span></div>
+      <iframe class="frame" id="sbFrame" sandbox="" title="Нәтиже" style="height:470px"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============ АНЫҚТАМАЛЫҚ ============ -->
 <section id="codex" class="screen">
   <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2>Анықтамалық</h2></div>
-  <div class="tools"><input id="cxSearch" placeholder="Іздеу: table, color, form…" autocomplete="off"><div class="filters" id="cxFilt"></div></div>
+  <div class="tools"><input class="inp" id="cxSearch" placeholder="Іздеу: table, color, form, flex…" autocomplete="off"><div class="filters" id="cxFilt"></div></div>
   <div class="cx" id="cxList"></div>
 </section>
 
-<!-- ЕРКІН ШЕБЕРХАНА -->
-<section id="sandbox" class="screen">
-  <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2>Еркін шеберхана</h2></div>
-  <p class="sub">Өз HTML және CSS кодыңды жаз — нәтиже жазған сайын жаңарады. Скрипттер өшірулі.</p>
-  <div class="work">
-    <div class="pane codepane">
-      <div class="pane-h">Код <span class="presets" id="sbPre"></span></div>
-      <textarea id="sbCode" spellcheck="false"></textarea>
+<!-- ============ ПРОФИЛЬ ============ -->
+<section id="profile" class="screen">
+  <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2>Профиль</h2></div>
+  <div class="cols2">
+    <div class="card pane">
+      <h3>Оқушы</h3>
+      <div class="form">
+        <label>Аты-жөні<input class="inp" id="pfName" maxlength="60" autocomplete="name"></label>
+        <label>Сынып / топ<input class="inp" id="pfGroup" maxlength="30"></label>
+      </div>
+      <div style="margin-top:16px"><b id="pfRank"></b><div class="rankbar"><i id="pfBar"></i></div><small class="muted" id="pfNext"></small></div>
     </div>
-    <div class="pane prev">
-      <div class="pane-h">Нәтиже</div>
-      <iframe id="sbFrame" sandbox="" title="Нәтиже" style="height:420px"></iframe>
+    <div class="card pane">
+      <h3>Куратор коды</h3>
+      <p class="muted" style="margin-top:0">Бұл кодты көшіріп, мұғаліміңе жібер. Мұғалім оны <a href="curator.html">куратор бетіне</a> қойып, бүкіл сыныптың нәтижесін көреді.</p>
+      <div class="codebox" id="pfCode"></div>
+      <div class="acts"><button class="btn primary" id="pfCopy">Кодты көшіру</button><button class="btn ghost" id="pfReset">Прогресті тазалау</button></div>
     </div>
   </div>
 </section>
 </main>
 
-<div class="pop" id="pop"></div>
-<div class="modal" id="modal"><div class="mcard" id="mcard"></div></div>
+<div class="pop" id="pop" role="listbox"></div>
+<div class="modal" id="modal"><div class="card mcard" id="mcard"></div></div>
 <div class="toast" id="toast"></div>
+<iframe id="probe" sandbox="allow-same-origin" title="" aria-hidden="true" tabindex="-1" style="position:absolute;left:-9999px;top:0;width:620px;height:900px;border:0;visibility:hidden"></iframe>
 
-<script src="data/levels.js?v=1"></script>
-<script src="data/questions.js?v=1"></script>
-<script src="data/codex.js?v=1"></script>
-<script src="assets/game.js?v=1"></script>
+<script src="data/levels.js?v=2"></script>
+<script src="data/bugs.js?v=2"></script>
+<script src="data/questions.js?v=2"></script>
+<script src="data/codex.js?v=2"></script>
+<script src="assets/check.js?v=2"></script>
+<script src="assets/editor.js?v=2"></script>
+<script src="assets/game.js?v=2"></script>
 </body>
 </html>
