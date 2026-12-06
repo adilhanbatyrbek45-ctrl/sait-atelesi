@@ -74,6 +74,6 @@ window.BUGS=[
  lines:['<style>','  .box { width: 220px; margin: auto 0;','         border: 3px #17404E; padding: 10px; }','</style>','<div class="box">Ортадағы қорап</div>'],
  fix:{1:['  .box { width: 220px; margin: 0 auto;','  .box { width: 220px; margin: center;','  .box { width: 220px; align: center;'],2:['         border: 3px solid #17404E; padding: 10px; }','         border: 3px line #17404E; padding: 10px; }','         border: 3px, #17404E; padding: 10px; }']},why:'margin: 0 auto — жоғары/төмен 0, сол/оң auto (ортаға). Жиекте түрі міндетті: solid.'},
 {id:25,t:'Сыртқы CSS',tag:'Құрылым',silent:true,sym:'Стиль файлы қосылмай тұр: браузер оны стиль ретінде танымайды.',
- lines:['<head>','  <link rel="style" href="style.css">','  <title>Сайт</title>','</head>'],
+ lines:['<head>','  <link rel="style" href="style.css">','  <title>Сайт</title>','</head>','<body>','  <h2>Менің сайтым</h2>','</body>'],
  fix:{1:['  <link rel="stylesheet" href="style.css">','  <link rel="css" href="style.css">','  <style rel="stylesheet" href="style.css">']},why:'rel атрибутының мәні stylesheet болуы тиіс.'}
 ];

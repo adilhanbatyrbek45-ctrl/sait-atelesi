@@ -142,7 +142,7 @@ window.LEVELS=[
 {id:23,tier:2,t:'Сыртқы стиль файлы',tag:'Құрылым',strict:true,cx:'<style> және style=""',
  brief:'Үлкен сайт: стильдер бөлек style.css файлында сақталады. Оны HTML бетіне қос.',
  th:'Сыртқы CSS файлы head ішінде <link rel="stylesheet" href="style.css"> арқылы қосылады.',
- code:'<head>\n  <⟦1⟧ ⟦2⟧="stylesheet" ⟦3⟧="style.css">\n</head>',
+ code:'<head>\n  <⟦1⟧ ⟦2⟧="stylesheet" ⟦3⟧="style.css">\n</head>\n<body>\n  <h2>Менің сайтым</h2>\n  <p>Стильдер style.css файлында.</p>\n</body>',
  slots:{1:{a:'link',o:['style','script','a'],d:'meta'},2:{a:'rel',o:['type','src','class'],d:'x'},3:{a:'href',o:['src','link','file'],d:'x'}},
  note:'<link rel="stylesheet" href="style.css"> — сыртқы стиль файлын қосу. <script src> — JavaScript үшін.'},
 {id:24,tier:2,t:'Тізім маркерлері',tag:'Тізім',cx:'<ul>, <ol>, <li>',
