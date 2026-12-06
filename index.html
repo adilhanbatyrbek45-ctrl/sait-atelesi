@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сайт Ательесі — HTML және CSS верстка ойыны (ҰБТ)</title>
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <button class="logo" data-go="home" aria-label="Басты бет"><span class="lg-a">&lt;</span>ательесі<span class="lg-a">/&gt;</span></button>
+  <div class="stats">
+    <span class="chip" id="stRank">Шәкірт</span>
+    <span class="chip lime" id="stXp">0 XP</span>
+    <span class="chip" id="stStars">★ 0</span>
+  </div>
+</header>
+
+<main>
+<!-- БАСТЫ БЕТ -->
+<section id="home" class="screen on">
+  <div class="hero">
+    <div class="hero-txt">
+      <p class="kicker">HTML · CSS · ҰБТ информатика</p>
+      <h1>Сайтты<br><em>өзің</em> тік.</h1>
+      <p class="lead">Клиенттер тапсырыс береді — сен кодтың бос орындарын толтырып, бетті қолмен тігесің. Нәтиже бірден көз алдыңда жанып шығады.</p>
+      <div class="menu">
+        <button class="mbtn coral" data-go="levels"><b>Тапсырыстар</b><i id="mLv">0 / 12</i></button>
+        <button class="mbtn" data-go="bugs"><b>Баг аулау</b><i id="mBug">0 / 10</i></button>
+        <button class="mbtn" data-go="quiz"><b>Сынақ</b><i id="mQz">15 сұрақ</i></button>
+        <button class="mbtn" data-go="codex"><b>Анықтамалық</b><i>32 жазба</i></button>
+        <button class="mbtn lime" data-go="sandbox"><b>Еркін шеберхана</b><i>өз кодың</i></button>
+      </div>
+    </div>
+    <div class="patch" aria-hidden="true">
+      <div class="p p1"><span>&lt;h1&gt;</span></div>
+      <div class="p p2"><span>{ }</span></div>
+      <div class="p p3"><span>&lt;div&gt;</span></div>
+      <div class="p p4"><span>.class</span></div>
+      <div class="p p5"><span>#id</span></div>
+      <div class="p p6"><span>&lt;/&gt;</span></div>
+      <div class="p p7"><span>px</span></div>
+      <div class="p p8"><span>&lt;a&gt;</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ТАПСЫРЫСТАР ТІЗІМІ -->
+<section id="levels" class="screen">
+  <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2>Тапсырыстар</h2></div>
+  <div class="grid" id="lvGrid"></div>
+</section>
+
+<!-- ТАПСЫРЫС ОЙНАЛУЫ -->
+<section id="play" class="screen">
+  <div class="bar"><button class="back" data-go="levels">← Тапсырыстар</button><h2 id="plTitle"></h2><span class="chip" id="plTag"></span></div>
+  <div class="brief" id="plBrief"></div>
+  <div class="work">
+    <div class="pane codepane">
+      <div class="pane-h">Код <small>— бос орынды бас</small></div>
+      <pre class="code" id="plCode"></pre>
+      <div class="acts">
+        <button class="btn coral" id="plCheck">Тексеру</button>
+        <button class="btn" id="plHint">Кеңес (−★)</button>
+        <button class="btn ghost" id="plReset">Тазалау</button>
+      </div>
+      <div class="msg" id="plMsg"></div>
+    </div>
+    <div class="pane prev">
+      <div class="pane-h">Менің нәтижем</div>
+      <iframe id="plMine" sandbox="" title="Менің нәтижем"></iframe>
+      <div class="pane-h">Клиент макеті</div>
+      <iframe id="plGoal" sandbox="" title="Макет"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- БАГ ТІЗІМІ -->
+<section id="bugs" class="screen">
+  <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2>Баг аулау</h2></div>
+  <p class="sub">Кодта бір қате бар. Алдымен қате жолды тап, сосын дұрыс нұсқасын таңда.</p>
+  <div class="grid" id="bgGrid"></div>
+</section>
+
+<!-- БАГ ОЙНАЛУЫ -->
+<section id="bugplay" class="screen">
+  <div class="bar"><button class="back" data-go="bugs">← Баг тізімі</button><h2 id="bpTitle"></h2></div>
+  <div class="brief" id="bpSym"></div>
+  <div class="work">
+    <div class="pane codepane">
+      <div class="pane-h" id="bpStep">1-қадам: қате жолды тап</div>
+      <div class="lines" id="bpLines"></div>
+      <div class="opts" id="bpOpts"></div>
+      <div class="msg" id="bpMsg"></div>
+    </div>
+    <div class="pane prev">
+      <div class="pane-h" id="bpPH">Қазіргі нәтиже</div>
+      <iframe id="bpFrame" sandbox="" title="Нәтиже"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- СЫНАҚ -->
+<section id="quiz" class="screen">
+  <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2>Сынақ</h2><span class="chip" id="qzProg"></span></div>
+  <div class="qbox" id="qzBox"></div>
+</section>
+
+<!-- АНЫҚТАМАЛЫҚ -->
+<section id="codex" class="screen">
+  <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2>Анықтамалық</h2></div>
+  <div class="tools"><input id="cxSearch" placeholder="Іздеу: table, color, form…" autocomplete="off"><div class="filters" id="cxFilt"></div></div>
+  <div class="cx" id="cxList"></div>
+</section>
+
+<!-- ЕРКІН ШЕБЕРХАНА -->
+<section id="sandbox" class="screen">
+  <div class="bar"><button class="back" data-go="home">← Басты бет</button><h2>Еркін шеберхана</h2></div>
+  <p class="sub">Өз HTML және CSS кодыңды жаз — нәтиже жазған сайын жаңарады. Скрипттер өшірулі.</p>
+  <div class="work">
+    <div class="pane codepane">
+      <div class="pane-h">Код <span class="presets" id="sbPre"></span></div>
+      <textarea id="sbCode" spellcheck="false"></textarea>
+    </div>
+    <div class="pane prev">
+      <div class="pane-h">Нәтиже</div>
+      <iframe id="sbFrame" sandbox="" title="Нәтиже" style="height:420px"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="pop" id="pop"></div>
+<div class="modal" id="modal"><div class="mcard" id="mcard"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="data/levels.js?v=1"></script>
+<script src="data/questions.js?v=1"></script>
+<script src="data/codex.js?v=1"></script>
+<script src="assets/game.js?v=1"></script>
+</body>
+</html>
